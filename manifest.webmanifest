@@ -1,0 +1,19 @@
+{
+  "name": "PLASS Interstellar RV",
+  "short_name": "PLASS RV",
+  "description": "A fictional interstellar spacecraft showroom",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0e181b",
+  "theme_color": "#325d50",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
