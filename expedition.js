@@ -80,7 +80,7 @@ function paintStage(){
  exp("expStageText").textContent=descriptions[step];
  const bar=exp("expProgress");bar.replaceChildren();steps.forEach((_,i)=>{const span=document.createElement("span");span.className=i<step||complete?"done":i===step?"current":"";bar.append(span)});
  exp("expNext").textContent=step===5&&surfaceDay<p.stay?"Advance "+Math.min(7,p.stay-surfaceDay)+" surface days":complete?"Expedition complete":step===6?"Start homeward cruise":"Next phase";
- exp("expNext").disabled=complete;
+ exp("expNext").disabled=complete;exp("expHomeTransfer").hidden=!(step>=3&&step<=6&&!complete);
  status();
 }
 function stopAuto(){if(autoTimer!==null)clearInterval(autoTimer);autoTimer=null;exp("expAuto").textContent="Auto-run expedition";exp("expAuto").setAttribute("aria-pressed","false")}
@@ -102,7 +102,7 @@ function advance(){
  if(step===5)addEvent("The surface stay begins.");
  if(step===6)addEvent("Equipment stowed and departure checklist complete.");
  if(step===7){elapsed=plan.duration;addEvent("Homeward transit completed.")}
- if(step===8){complete=true;stopAuto();exp("expAuto").disabled=true;addEvent("Mission complete. All simulated residents returned.");}
+ if(step===8){complete=true;stopAuto();exp("expAuto").disabled=true;addEvent("Mission complete. All simulated residents returned.");document.dispatchEvent(new CustomEvent("aurelis:expedition-complete",{detail:plan}));}
  paintStage();
 }
 function resetMission(){stopAuto();running=false;complete=false;step=-1;plan=null;elapsed=surfaceDay=0;events.length=0;exp("expLog").replaceChildren();exp("expSim").hidden=true;exp("expPlanFoot").hidden=false;exp("expCopyResult").textContent="";exp("expSimCopyResult").textContent="";lockPlan(false);updatePlan();exp("expeditionPlanner").scrollIntoView({block:"start"})}
