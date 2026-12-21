@@ -78,7 +78,7 @@ function renderRegistry(){
   [["Simulated build price",dollars(active.config.total)],["Interior finish",regFinish[active.config.finish]],["Extra hydroponics",active.config.garden?"Included":"Standard equipment"],["Extra exterior robots",active.config.robots?"Included":"Standard equipment"]].forEach(([label,value])=>{const d=document.createElement("div");insertText(d,"strong",value);insertText(d,"span",label);grid.append(d)});
   body.append(grid);
   const controls=document.createElement("div");controls.className="buttons";
-  controls.append(actionButton("Open household",()=>openHousehold(i),"cta"),actionButton("Plan an expedition",()=>planRegisteredExpedition(i)),actionButton("Configure model",()=>configureShip(i)),actionButton("Visit a spaceport",()=>openSpaceportsForCraft(i)));
+  controls.append(actionButton("Open household",()=>openHousehold(i),"cta"),actionButton("Plan an expedition",()=>planRegisteredExpedition(i)),actionButton("Configure model",()=>configureShip(i)),actionButton("Visit a spaceport",()=>openSpaceportsForCraft(i)),actionButton("Plan Grand Tour",()=>openGrandTourForCraft(i)));
   body.append(controls);
   const renameForm=document.createElement("form");renameForm.className="registry-rename-form";
   const input=document.createElement("input");input.className="registry-rename";input.type="text";input.maxLength=40;input.value=active.name;input.setAttribute("aria-label","Spacecraft name");
