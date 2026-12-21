@@ -1,0 +1,57 @@
+.tour-panel{background:#15272a;border:1px solid var(--line);border-radius:13px;padding:18px;margin:18px 0;scroll-margin-top:86px}
+.tour-panel h2{margin-bottom:7px}
+.tour-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:12px 0}
+.tour-fields>div{min-width:0}
+.tour-fields label,.tour-stop label{display:block;font-size:13px;color:var(--muted);font-weight:650;margin:0 0 4px}
+.tour-fields select,.tour-fields input,.tour-stop input{width:100%;padding:10px;border:1px solid #47665e;background:#0f2022;color:var(--text);border-radius:7px;min-height:44px;font:inherit}
+.tour-preset{display:flex;gap:8px;align-items:flex-end}
+.tour-preset>div{flex:1;min-width:0}
+.tour-preset button{min-height:44px;flex:none}
+.tour-option{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:14px}
+.tour-option input{width:21px;height:21px;accent-color:#a2d4ba;flex:none}
+.tour-option strong{display:block;font-size:15px}
+.tour-option span{display:block;color:var(--muted);font-size:12px}
+.tour-route{display:flex;flex-direction:column;gap:10px;margin:12px 0}
+.tour-stop{border:1px solid #415c54;background:#192d2c;border-radius:9px;padding:12px}
+.tour-stop-top{display:flex;gap:12px;align-items:flex-start}
+.tour-thumb{width:116px;flex:none}
+.tour-thumb .port-art,.tour-thumb .planet-art{aspect-ratio:2/1;border-radius:6px}
+.tour-stop-copy{min-width:0;flex:1}
+.tour-stop h3{font-size:17px;line-height:1.3;margin:0 0 3px}
+.tour-stop p{font-size:12px;line-height:1.3;color:var(--muted);margin:0 0 5px}
+.tour-stop .stop-controls{display:flex;flex-wrap:wrap;gap:8px;margin:9px 0 0;align-items:flex-end}
+.tour-stop .stop-controls>div{max-width:120px}
+.tour-stop .stop-controls button{min-height:40px}
+.tour-stop .tour-move{display:flex;gap:5px;align-items:center}
+.tour-stop .tour-move button{min-width:40px}
+.tour-totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+.tour-totals>div{border-top:1px solid var(--line);padding:10px 0}
+.tour-totals strong{font-size:clamp(18px,4vw,26px);line-height:1.15;color:var(--accent);display:block}
+.tour-totals span{font-size:12px;color:var(--muted);display:block;margin-top:4px}
+.tour-warning{font-size:13px;color:#d6e9df;background:#1c3630;border-left:3px solid #a2d4ba;padding:10px 12px;border-radius:4px;margin:12px 0}
+.tour-warning.warning{color:#f3d19a;background:#382f20;border-color:#dfba74}
+.tour-warning.critical{color:#ffb7b1;background:#3a2927;border-color:#d9847d}
+.tour-progress{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.tour-progress>div{padding:10px;border:1px solid #415e53;background:#1c3330;border-radius:7px}
+.tour-progress span{display:block;color:var(--muted);font-size:12px}
+.tour-progress strong{display:block;margin-top:4px;color:var(--accent);font-size:20px}
+.tour-progressbar{height:8px;border-radius:8px;background:#34494a;overflow:hidden;margin:12px 0}
+.tour-progressbar span{height:100%;background:var(--accent);display:block;width:0%;transition:width .2s}
+.tour-run-art{margin:12px 0;border-radius:9px;overflow:hidden}
+.tour-run-art .planet-art,.tour-run-art .port-art{border-radius:9px;aspect-ratio:2/1}
+.tour-live-heading{font-size:23px;margin:7px 0}
+.tour-status-label{font-size:13px;color:var(--accent);font-weight:650}
+.tour-status-label.blocked{color:#f6c77e}
+.tour-panel button:disabled,.tour-stop button:disabled{opacity:.45;cursor:not-allowed}
+.tour-log{list-style:none;padding:0;margin:10px 0}
+.tour-log li{padding:9px 0;border-top:1px solid var(--line);font-size:13px;color:#d0e0da;line-height:1.5}
+.tour-log strong{color:var(--accent);display:block;font-size:12px}
+.tour-feedback{min-height:20px;color:var(--accent);font-size:13px;margin:9px 0 0;overflow-wrap:anywhere}
+.tour-history article{border-top:1px solid var(--line);padding:13px 0}
+.tour-history h3{font-size:17px;margin:0 0 4px}
+.tour-history p{font-size:13px;margin:0 0 5px;color:var(--muted)}
+.tour-panel[hidden],.tour-option[hidden],#tourAssist[hidden],#tourOpenPort[hidden]{display:none!important}
+@media(max-width:570px){.tour-panel{padding:14px}.tour-fields{gap:8px}.tour-thumb{width:90px}.tour-stop{padding:10px}.tour-stop .stop-controls{gap:6px}.tour-preset button{font-size:13px;padding:9px 10px}}
+@media(prefers-reduced-motion:reduce){.tour-progressbar span{transition:none}}
+
+#tourPlanFoot[hidden],#tourResume[hidden]{display:none!important}
