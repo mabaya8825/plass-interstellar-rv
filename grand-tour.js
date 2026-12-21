@@ -171,6 +171,7 @@ function renderTourRunner(){
  tourId("tourAuto").disabled=r.status!=="active";tourId("tourAuto").textContent=tourTimer===null?"Auto-run tour":"Pause autoplay";tourId("tourAuto").setAttribute("aria-pressed",String(tourTimer!==null));
  tourId("tourResume").hidden=r.status!=="blocked";tourId("tourAssist").hidden=r.status!=="blocked";
  tourId("tourStop").disabled=!tourLocked();
+ tourId("tourOpenSurface").hidden=!(r.stage==="stay"&&p.kind==="world"&&r.status!=="ended");
  tourId("tourOpenPort").hidden=!(r.stage==="stay"&&p.kind==="port"&&r.status!=="ended");
  const log=tourId("tourLog");log.replaceChildren();r.log.forEach(e=>{const li=document.createElement("li"),head=document.createElement("strong");head.textContent="Tour day "+e.day;li.append(head,document.createTextNode(e.text));log.append(li)});
 }
@@ -191,7 +192,9 @@ tourId("tourStop").onclick=()=>{if(tourLocked()&&confirm("End this Grand Tour? T
 tourId("tourResume").onclick=resumeBlockedTour;tourId("tourAssist").onclick=storyAssist;
 tourId("tourOpenHome").onclick=()=>{if(!tourRun)return;stopTourTimer();openHousehold(tourRun.config.model)};
 tourId("tourOpenPort").onclick=()=>{if(!tourRun)return;const p=tourPlaceById(tourRun.config.stops[tourRun.index].place);if(p.kind!=="port"||tourRun.stage!=="stay")return;stopTourTimer();openSpaceportsForCraft(tourRun.config.model);portSelect.value=String(p.index);renderPorts()};
+tourId("tourOpenSurface").onclick=()=>{if(!tourRun||tourRun.stage!=="stay")return;const p=tourPlaceById(tourRun.config.stops[tourRun.index].place);if(p.kind==="world")openSurfaceForCraft(tourRun.config.model,p.index)};
 tourId("tourCopy").onclick=async()=>{const c=tourRun?.config||tourDraft,total=tourTotal(c),text="AURELIS GRAND TOUR — fictional itinerary\n"+displayCraftName(fleet[c.model].id)+" · "+c.crew+" residents\n"+total.legs.map((l,i)=>(i+1)+". "+tourPlaceById(l.place).name+" · "+l.transit+" travel days · "+l.days+" stay days").join("\n")+"\nTotal: "+total.total+" story days.\nFictional scenario only.";try{await navigator.clipboard.writeText(text);tourRunFeedback("Itinerary copied.")}catch{tourRunFeedback(text)}};
 window.addEventListener("hashchange",()=>{if(location.hash!=="#grand-tour"){stopTourTimer();saveTour()}else renderTour()});
 
 document.addEventListener("visibilitychange",()=>{if(document.hidden){stopTourTimer();saveTour()}else if(location.hash==="#grand-tour")renderTour()});
+
