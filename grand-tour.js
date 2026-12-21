@@ -171,6 +171,7 @@ function renderTourRunner(){
  tourId("tourAuto").disabled=r.status!=="active";tourId("tourAuto").textContent=tourTimer===null?"Auto-run tour":"Pause autoplay";tourId("tourAuto").setAttribute("aria-pressed",String(tourTimer!==null));
  tourId("tourResume").hidden=r.status!=="blocked";tourId("tourAssist").hidden=r.status!=="blocked";
  tourId("tourStop").disabled=!tourLocked();
+ if(tourId("tourSettlement"))tourId("tourSettlement").hidden=!(r.stage==="stay"&&(p.kind==="world"||p.kind==="port"&&(p.index===1||p.index===2))&&r.status!=="ended");
  tourId("tourOpenSurface").hidden=!(r.stage==="stay"&&p.kind==="world"&&r.status!=="ended");
  tourId("tourOpenPort").hidden=!(r.stage==="stay"&&p.kind==="port"&&r.status!=="ended");
  const log=tourId("tourLog");log.replaceChildren();r.log.forEach(e=>{const li=document.createElement("li"),head=document.createElement("strong");head.textContent="Tour day "+e.day;li.append(head,document.createTextNode(e.text));log.append(li)});
@@ -197,4 +198,5 @@ tourId("tourCopy").onclick=async()=>{const c=tourRun?.config||tourDraft,total=to
 window.addEventListener("hashchange",()=>{if(location.hash!=="#grand-tour"){stopTourTimer();saveTour()}else renderTour()});
 
 document.addEventListener("visibilitychange",()=>{if(document.hidden){stopTourTimer();saveTour()}else if(location.hash==="#grand-tour")renderTour()});
+
 
