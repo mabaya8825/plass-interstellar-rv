@@ -77,6 +77,7 @@ function renderPorts(){
  portId("portDock").textContent=docked?"Docked here":"Dock here";portId("portDock").disabled=docked;
  portId("portUndock").disabled=!docked;
  portId("portHome").disabled=!docked;
+ if(portId("portSettlement"))portId("portSettlement").hidden=!(p===1||p===2);
  portId("portFood").textContent=Math.floor(state.food)+" / "+homeFoodCapacity(i);portId("portWater").textContent=Math.round(state.water)+"%";portId("portEnergy").textContent=Math.round(state.power)+"%";portId("portExterior").textContent=Math.round(state.exterior)+"%";
  const wrap=portId("portServices");wrap.replaceChildren();
  station.services.forEach(id=>{
@@ -145,3 +146,4 @@ portId("portGrant").onclick=()=>{const i=currentPortModel(),p=currentPortIndex()
 document.addEventListener("aurelis:expedition-complete",e=>{const p=e.detail,i=portModelIndex(p?.m?.id);if(i<0)return;portSetCredits(i,portCredits(i)+100);recordPort(i,null,"Received 100 demo credits for completing an expedition.");renderPorts()});
 window.addEventListener("hashchange",()=>{if(location.hash==="#spaceports")renderPorts()});
 renderPorts();
+
